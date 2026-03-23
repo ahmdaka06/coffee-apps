@@ -1,0 +1,1295 @@
+{
+  "item": [
+    {
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "url": "{{base_url}}/api/v1/auth/login",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"owner\",\r\n  \"password\": \"secret123\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "url": "{{base_url}}/api/v1/auth/refresh",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"refresh_token\": \"jwt-refresh-token\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "url": "{{base_url}}/api/v1/auth/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"refresh_token\": \"jwt-refresh-token\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        }
+      ],
+      "name": "Auth"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/categories?page=1&limit=20&search=coffee&is_active=true",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/categories",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Coffee\",\r\n  \"is_active\": true,\r\n  \"description\": \"Minuman kopi\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/categories/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Coffee Beans\",\r\n  \"is_active\": true,\r\n  \"description\": \"Kategori biji kopi\"\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/categories/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        }
+      ],
+      "name": "Categories"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products?page=1&limit=20&search=latte&category_id={{category_id}}&is_available=true",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"price\": 35000,\r\n  \"sku\": \"COF-001\",\r\n  \"is_available\": true,\r\n  \"description\": \"Espresso dan susu\",\r\n  \"track_stock\": true,\r\n  \"name\": \"Cafe Latte\",\r\n  \"image_url\": \"https://cdn.example.com/products/latte.jpg\",\r\n  \"category_id\": \"c00e34ab-5d7b-44a2-8be8-c23fba830562\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"price\": 38000,\r\n  \"sku\": \"COF-001\",\r\n  \"is_available\": true,\r\n  \"description\": \"Espresso, susu, es\",\r\n  \"track_stock\": true,\r\n  \"name\": \"Iced Cafe Latte\",\r\n  \"image_url\": \"https://cdn.example.com/products/iced-latte.jpg\",\r\n  \"category_id\": \"c00e34ab-5d7b-44a2-8be8-c23fba830562\"\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        }
+      ],
+      "name": "Products"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Product Stock",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id/stock",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Adjust Product Stock",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id/stock/adjustment",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"note\": \"Koreksi stok fisik\",\r\n  \"quantity\": -3,\r\n  \"type\": \"adjustment\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stock Movements",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/products/:id/stock/movements?page=1&limit=20&type=sale&start_date=2026-03-01&end_date=2026-03-31",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        }
+      ],
+      "name": "Stock"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Tables",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/tables?page=1&limit=20&search=A1&is_active=true",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Table",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/tables",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"table_code\": \"A1\",\r\n  \"display_name\": \"Meja A1\",\r\n  \"capacity\": 4,\r\n  \"is_active\": true\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Table",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/tables/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"table_code\": \"A1\",\r\n  \"display_name\": \"Meja Area Depan\",\r\n  \"capacity\": 4,\r\n  \"is_active\": true\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Table",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/tables/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        }
+      ],
+      "name": "Tables"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Cashiers",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/cashiers?page=1&limit=20&search=andi&is_active=true",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Cashier",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/cashiers",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Andi\",\r\n  \"password\": \"cashier123\",\r\n  \"is_active\": true,\r\n  \"username\": \"andi\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cashier",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/cashiers/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Andi Pratama\",\r\n  \"password\": \"optional-new-password\",\r\n  \"username\": \"andi\"\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Cashier Status",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/cashiers/:id/toggle-status",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"is_active\": false\r\n}"
+            },
+            "method": "PATCH"
+          },
+          "response": []
+        }
+      ],
+      "name": "Cashiers"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Promos",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/promos?page=1&limit=20&search=hemat&is_active=true&current_only=true",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Promo",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/promos",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"discount_nominal_amount\": null,\r\n  \"code\": \"HEMAT10\",\r\n  \"description\": \"Promo weekday\",\r\n  \"start_at\": \"2026-03-20T00:00:00Z\",\r\n  \"is_active\": true,\r\n  \"discount_type\": \"PERCENTAGE\",\r\n  \"name\": \"Diskon 10 Persen\",\r\n  \"discount_percentage_bp\": 1000,\r\n  \"min_purchase_amount\": 50000,\r\n  \"end_at\": \"2026-03-31T23:59:59Z\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Promo",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/promos/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"discount_nominal_amount\": null,\r\n  \"code\": \"HEMAT10\",\r\n  \"description\": \"Promo weekday all menu\",\r\n  \"start_at\": \"2026-03-20T00:00:00Z\",\r\n  \"is_active\": true,\r\n  \"discount_type\": \"PERCENTAGE\",\r\n  \"name\": \"Diskon Weekday 10 Persen\",\r\n  \"discount_percentage_bp\": 1000,\r\n  \"min_purchase_amount\": 50000,\r\n  \"end_at\": \"2026-03-31T23:59:59Z\"\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Promo",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/promos/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        }
+      ],
+      "name": "Promos"
+    },
+    {
+      "item": [
+        {
+          "name": "Revenue Report",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/reports/revenue?start_date=2026-03-01&end_date=2026-03-31&group_by=daily",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Top Products Report",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/reports/top-products?start_date=2026-03-01&end_date=2026-03-31&limit=10",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Cashier Summary Report",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/reports/cashier-summary?start_date=2026-03-01&end_date=2026-03-31",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Export Report",
+          "request": {
+            "url": "{{base_url}}/api/v1/owner/reports/export?type=revenue&start_date=2026-03-01&end_date=2026-03-31&format=csv",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        }
+      ],
+      "name": "Reports"
+    },
+    {
+      "item": [
+        {
+          "name": "Open Shift",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/shifts/open",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"opening_cash\": 500000\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Close Shift",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/shifts/close",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"closing_cash\": 3000000\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current Shift",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/shifts/current",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        }
+      ],
+      "name": "Shifts"
+    },
+    {
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"product_id\": \"4bcd8708-8f45-43bf-a266-931e79f17cc4\",\r\n      \"quantity\": 2\r\n    }\r\n  ],\r\n  \"table_id\": \"4be6e40e-d11f-4374-b06e-7e27e0ad0d43\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Order Item",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/items",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"product_id\": \"4bcd8708-8f45-43bf-a266-931e79f17cc4\",\r\n  \"quantity\": 1\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Item",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/items/:item_id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"quantity\": 3\r\n}"
+            },
+            "method": "PUT"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Order Item",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/items/:item_id",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        },
+        {
+          "name": "Apply Promo to Order",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/promo",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"promo_id\": \"72866ad6-9298-4577-b578-a3d9864ec023\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Promo from Order",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/promo",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders History",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/history?date=2026-03-23&status=paid&page=1&limit=20",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        }
+      ],
+      "name": "Orders"
+    },
+    {
+      "item": [
+        {
+          "name": "Checkout Order",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/checkout",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"payment_method\": \"midtrans_snap\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Midtrans Webhook",
+          "request": {
+            "url": "{{base_url}}/api/v1/webhooks/midtrans",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "type": "text",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "mode": "raw",
+              "raw": "{\r\n  \"transaction_id\": \"midtrans-123\",\r\n  \"order_id\": \"ORDER-20260323-0001\",\r\n  \"gross_amount\": \"63000.00\",\r\n  \"transaction_time\": \"2026-03-23 17:51:00\",\r\n  \"status_code\": \"200\",\r\n  \"payment_type\": \"qris\",\r\n  \"signature_key\": \"signature-key\",\r\n  \"transaction_status\": \"settlement\"\r\n}"
+            },
+            "method": "POST"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Status",
+          "request": {
+            "url": "{{base_url}}/api/v1/cashier/orders/:id/payment-status",
+            "header": [
+              {
+                "key": "Accept",
+                "type": "text",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "type": "text",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": []
+        }
+      ],
+      "name": "Payments"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "type": "string",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "category_id",
+      "type": "string",
+      "value": "c00e34ab-5d7b-44a2-8be8-c23fba830562"
+    }
+  ],
+  "info": {
+    "name": "Coffee Shop POS",
+    "_postman_id": "f2f7ec8f-a8b7-4f4f-8f8d-4c5f13742e7d",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  }
+}
